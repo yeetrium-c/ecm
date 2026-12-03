@@ -1,0 +1,99 @@
+\documentclass{report}
+
+\input{~/document/progra/latex/files/preamble.tex}
+\input{~/document/progra/latex/files/macros}
+\input{~/document/progra/latex/files/letterfonts}
+
+\title{Les courbes elliptiques}
+\author{\huge{Paul TAVENEAUX}}
+\date{}
+
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.11}
+
+\begin{document}
+
+\maketitle
+\newpage% or \cleardoublepage
+
+\section{Définition}
+
+Soit $(K, +, .)$ un corps vérifiant $\car(K) \not \in \{2, 3\} $. Soit $(a, b) \in K^2$ tels que $\Delta \triangleq -16 (4a^3 + 27b) \neq  0$. On note $E = E_{a, b} = (a, b)$ la courbe elliptique associé.\\
+On définit l'espace projectif associé à $K$ par $\mathbb{P}^2(K) \triangleq K^3 / ~$ où
+\[
+\forall ((x, y, z), (x', y', z')) \in (K^3)^2,\ (x, y, z) ~ (x', y', z') \quad \iff \quad \exists c \in K^*, (x, y, z) = (cx', cy', cz')
+\] 
+On note $[x : y : z]$ la classe de $(x, y, z) \in K^3$ dans $\mathbb{P}^2(K)$.\\
+On remarque que si $[x : y :  z] \in \mathbb{P}^2(K) \setminus \{[0 : 0 : 0]\} $ avec $z \neq 0$, on a $[x : y : z] = \left[\frac{x}{z} : \frac{y}{z} : 1\right] = $. Mais que si $z = 0$ alors
+\[
+  [x : y : 0] \in \{[1, \frac{y}{x}, 0], [\frac{x}{y}, 1, 0]\}
+\] 
+En fonction de $x \neq  0$ ou $y \neq 0$.\\
+
+\noindent On pose maintenant $E(K) = E_{a,b}(K) = \left\{[x : y : z] \in \mathbb{P}^2(K) \,/\, y^2 z = x^3 + a x z^2 + b z^3\right\} $ l'ensemble des points de $K$ sur la courbe elliptique $E$, aussi appelés points $K$-rationels de $E$ (en coordonnées projectives).\\
+Trouvons les points à l'infinis d'une telle courbe: on prend $[x : y : 0] \in E(K)$ on a alors:
+\begin{align*}
+  y^2 0 &= x^3 + a x 0^2 + b 0^3\\
+  \text{ie} \qquad x &= 0
+\end{align*}
+Ainsi l'unique point à l'infini est $[0 : y : 0] = [0 : 1 : 0] \triangleq \mathcal{O}$.\\
+
+\section{Loi de groupe}
+
+On va munir $E(K)$ d'une loi de groupe, noté `$+$' comme suit:\\
+Soit $(P, Q) = ([x_P : y_P : z_P], [x_Q, y_Q, z_Q]) \in E(K)^2$
+\begin{enumerate}
+  \item $P = \mathcal{O}$ (ou $Q = \mathcal{O}$ par symmétrie) alors $P + Q = P + \mathcal{O} = P$ 
+  \item On a maintenant $z_P \neq  0$ et $z_Q \neq 0$ donc on peut sq spdg: $P = [x_P : y_P : 1]$ et  $Q = [x_Q : y_Q, 1]$
+     \begin{enumerate}
+       \item $x_P = x_Q$ et $y_P = -y_Q$ alors les deux points sont alignés verticalement et l'unique intersection avec $E(K)$ est à l'infini: $P + Q = \mathcal{O}$
+       \item $P = Q$ et $y_P = y_Q = 0$ alors $ P + Q = \mathcal{O}$
+       \item sinon on pose 
+         \[
+         \lambda = \frac{x_P^2 + x_Px_Q + x_Q^2 + a}{y_P + y_Q}
+         \] 
+         On remarque (informellement) que pour $x_P \neq x_Q$ (comme $z = 1$):
+         \begin{align*}
+           \lambda &= \frac{\left( x_P^2 + x_P x_Q + x_Q^2 + a \right) \left( y_Q - y_P) \right) }{y_Q^2 - y_P^2} = \frac{\left( x_P^2 + x_P x_Q + x_Q^2 + a \right) \left( y_Q - y_P) \right) }{x_Q^3 + ax_Q - x_P^3 - a x_P}\\
+                   &= \frac{\left( x_P^2 + x_P x_Q + x_Q^2 + a \right) \left( y_Q - y_P) \right) }{(x_Q - x_P)(x_P^2 + x_P x_Q + x_Q^2) + a(x_Q - x_P)} = \frac{y_Q - y_P}{x_Q - x_P}
+         \end{align*}
+         dans ce cas là $\lambda$ est la pente de la droite passant par $P$ et $Q$.
+
+         \noindent Sinon si $x_P = x_Q$ on a alors $y_P^2 = y_Q^2$ donc $y_P = \pm y_Q$ donc $y_P = y_Q$ car on est pas dans $\left( a \right) $ donc $P = Q$. En $(x_P, y_P)$:
+         \[
+           2 y_P \left[\frac{dy}{dx}\right]_{(x_P, y_P)} = 3 x_P^2 + a
+         \] 
+         comme on est pas dans $(b)$, on a $y_P \neq 0$ $\frac{dy}{dx} = \frac{3x^2 + a}{2y}$ la pente de la tangente. On observe aussi:
+         \[
+         \lambda = \frac{x_P^2 + x_P^2 + x_P^2 + a}{y_P + y_P} = \frac{3 x_P^2 + a}{2 y_P}
+         \] 
+         donc $\lambda$ est la pente de la tengante à $E(K)$ en $P = Q$.\\
+
+         \noindent On pose ensuite: $P + Q = -R$ avec $R = [x_R : y_R : 1]$. On donne:
+         \begin{itemize}
+           \item $x_R = \lambda^2 - x_P - x_Q$
+           \item $y_R = y_P - \lambda(x_P - x_R)$
+         \end{itemize}
+    \end{enumerate}
+\end{enumerate}
+
+Par construction $\mathcal{O}$ est le neutre de $(E(K), +)$\\
+Pour $P = [x : y : 1]$, on pose $Q = [x : -y : 1]$ alors 
+\[
+  (-y)^2 = y^2 = x^3 + ax + b
+\] 
+donc $Q \in E(K)$ et $P + Q = \mathcal{O}$ donc $Q = -P \in E(K)$\\
+On vérifie que `$+$' est associtif
+
+\section{Choix d'une courbe elliptique}
+Soit $(x, y, a) \in K^3$ on dispose alors d'un unique $b \in K$ tq $E_{a, b}$ peut être une courbe elliptique et $P \in E(K)$:
+\[
+b = y^2 - x^3 - ax
+\] 
+
+% \pdfbookmark[<level>]{<title>}{<dest>}
+\pdfbookmark[section]{\contentsname}{toc}
+\tableofcontents
+\pagebreak
+
+\end{document}

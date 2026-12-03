@@ -1,0 +1,7 @@
+.cache
+latex/latex_tmp
+compile_commands.json
+nob
+nob.old
+bin
+**.o
