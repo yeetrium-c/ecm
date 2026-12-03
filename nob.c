@@ -1,8 +1,9 @@
 #include "nob.h"
 #include "flag.h"
+#include <string.h>
 
 #define SRCDIR "src/"
-#define ODIR SRCDIR "obj/"
+#define ODIR_BASE SRCDIR "obj/"
 #define MDIR SRCDIR "main/"
 #define IDIR "include/"
 #define BINDIR "bin/"
@@ -10,6 +11,7 @@
 File_Paths deps = {0};
 bool fast, debug;
 Cmd cmd = {0};
+char* odir;
 
 char* get_trgt(const char* const name, const char* const prefix, const char* const suffix, const char* const ext)
 {
@@ -62,15 +64,17 @@ int main(int argc, char**argv)
 
   flag_parse(argc, argv);
 
+  odir = strdup(temp_sprintf(ODIR_BASE"%s", debug ? "db/" : ""));
+
   if (!mkdir_if_not_exists(BINDIR)) return 1;
-  if (!mkdir_if_not_exists(ODIR)) return 1;
+  if (!mkdir_if_not_exists(odir)) return 1;
 
   da_append(&deps, "nob.c");
   if (!walk_dir(IDIR, deps_append_file)) return 1;
 
   if (!walk_dir(SRCDIR, c_to_o)) return 1;
 
-  if (!walk_dir(ODIR, deps_append_file)) return 1;
+  if (!walk_dir(odir, deps_append_file)) return 1;
 
   build_main("main");
 
@@ -122,7 +126,7 @@ bool c_to_o(Nob_Walk_Entry entry)
   while (*s != '/') --s;
   ++s; // wald forward the '/'
 
-  snprintf(buff, 255, "%s%s.o", ODIR, s);
+  snprintf(buff, 255, "%s%s.o", odir, s);
 
   *save = '.'; // restore the file extension
 
@@ -165,7 +169,7 @@ bool build_main(const char* const name)
   {
     // .os -> elf
     cmd_append(&cmd, "gcc");
-    if (!walk_dir(ODIR, cmd_append_file)) return false;
+    if (!walk_dir(odir, cmd_append_file)) return false;
     cmd_append(&cmd, temp_sprintf(MDIR"%s.c", name));
     cmd_append(&cmd, "-o", trgt);
 
